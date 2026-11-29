@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Lights Out",
+  "description": "Blacks out your other monitors while a video is fullscreen. Needs the small Lights Out helper for Windows.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["nativeMessaging", "notifications"],
+  "action": {
+    "default_title": "Lights Out"
+  },
+  "commands": {
+    "toggle-blackout": {
+      "suggested_key": { "default": "Alt+Shift+B" },
+      "description": "Toggle the blackout on the other monitors"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "js": ["content.js"]
+    }
+  ]
+}
